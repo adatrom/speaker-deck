@@ -1,0 +1,18 @@
+# signing keys: never publish these
+*.keystore
+*.jks
+*.idsig
+
+# built files and tools (the app itself is under Releases)
+*.apk
+build-tools/
+launcher/out/
+
+# private notes and old pictures
+settings-before.txt
+removed-apps.txt
+spotify/
+launcher/*.txt
+launcher/*.png
+themes/*.png
+themes/old/
