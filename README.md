@@ -28,7 +28,8 @@ That's it. On your phone, play a song in Spotify, tap the devices icon and pick 
 - **6 big buttons:** Spotify, Settings, Screen Off, Previous, Play/Pause and Next, plus a volume slider.
 - **A big clock** with the song, artist and cover. It appears by itself, or when you tap the clock button.
 - **8 themes.** The theme button is always in the top right corner.
-- **Night dimming**, so it doesn't light up the room. You choose the hours.
+- **A brightness slider**, and night dimming so it doesn't light up the room. You choose the hours.
+- **An Exit button** in Settings that takes you back to the normal tablet.
 
 ![The 8 themes](docs/images/themes.png)
 
@@ -48,7 +49,7 @@ You also need the Spotify app, and Spotify decides which Android versions it sti
 
 **The clock doesn't appear by itself.** It only does that while the tablet is charging. You can change the waiting time in Settings.
 
-**How do I get my old home screen back?** In the tablet's settings, look for "Home app" and pick the old one.
+**How do I get my old home screen back?** Open Settings in Speaker Deck and tap **Exit**. To come back, open Speaker Deck from your apps.
 
 **How do I remove it?** If you turned on the Screen Off button, first turn off Speaker Deck under "Device admin apps" in the tablet's security settings. Then uninstall it like any other app.
 
@@ -71,6 +72,8 @@ Know how to code? Start with [CONTRIBUTING.md](CONTRIBUTING.md). Don't code? Ide
 ## How it was made
 
 I had the idea, the old tablet and the opinions. [Claude](https://claude.com/claude-code) wrote the code and drew the themes while we talked it through.
+
+The idea was inspired by [PhoneBox](https://github.com/ersinkoc/phonebox), which turns an old Android phone into a desk panel. I use it on my other Android. The manga theme is there because I'm a fan of Tatsuki Fujimoto.
 
 ## License
 

@@ -17,6 +17,7 @@ public class Deck extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        back();
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         view = new DeckView(this);
@@ -25,6 +26,13 @@ public class Deck extends Activity {
             if (App.me.isHome() && App.me.canLock() && App.me.clockEverywhere()) App.me.prefs.edit().putBoolean("welcome", true).apply();
             else startActivity(new Intent(this, Prefs.class).putExtra("setup", true));
         }
+    }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); back(); }
+    /** opened again after Exit: be the home page again, if it was before */
+    void back() {
+        if (!App.me.out()) return;
+        App.me.homeEntry(true); App.me.applyIdle();
+        if (App.me.prefs.getBoolean("washome", false) && !App.me.isHome()) startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
     /** Without the screen saver set up, this page starts the clock by itself, so it works right after installing. */
     long touched; int count;
@@ -99,13 +107,10 @@ public class Deck extends Activity {
         /** the theme can also be changed on the clock and settings pages */
         void sync() { if (theme != App.me.theme()) load(App.me.theme()); }
 
-        Bitmap art(String part) {
-            BitmapFactory.Options o = new BitmapFactory.Options(); o.inScaled = false;
-            return BitmapFactory.decodeResource(getResources(), getResources().getIdentifier("t" + (theme + 1) + part, "drawable", getPackageName()), o);
-        }
         void load(int t) {
             theme = t; l = LAYOUT[theme];
-            idle = art("a"); pressed = art("b"); sprites = art("s");
+            String n = "t" + (theme + 1);
+            idle = App.me.picture(n + "a"); pressed = App.me.picture(n + "b"); sprites = App.me.picture(n + "s");
             float w = (l[2] - l[0] - 2 * l[4]) / 3, h = (l[3] - l[1] - l[5]) / 2;
             for (int i = 0; i < 6; i++) {
                 float x = l[0] + (i % 3) * (w + l[4]), y = l[1] + (i / 3) * (h + l[5]);

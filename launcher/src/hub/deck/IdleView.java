@@ -48,10 +48,9 @@ class IdleView extends View {
     }
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow(); App.fullScreen(this);
-        app.onChange = new Runnable() { public void run() { postInvalidate(); } };
         post(tick);
     }
-    @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); app.onChange = null; removeCallbacks(tick); }
+    @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(tick); }
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
         u = Math.min(w / 1024f, h / 600f); ox = (w - 1024 * u) / 2; oy = (h - 600 * u) / 2;
     }
@@ -70,7 +69,7 @@ class IdleView extends View {
         int min = n.get(Calendar.MINUTE);
         c.translate((min % 5 - 2) * 1.5f, (min / 5 % 5 - 2) * 1.5f);  // drift a little so nothing burns in
         App.themeButton(c, sprites, touch == 1, p);
-        boolean song = app.track.length() > 0;
+        boolean song = app.song();
         float cx = song || theme == 5 || theme == Deck.MANGA ? CX : 512;   // no song: clock in the middle, unless the artwork is drawn around it
         src.set(0, 0, 540, 540); dst.set(cx - 270, CY - 270, cx + 270, CY + 270); c.drawBitmap(dial, src, dst, p);
         float ms = n.get(Calendar.MILLISECOND), s = n.get(Calendar.SECOND), g = Math.min(1, ms / 150f);

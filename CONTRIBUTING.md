@@ -13,6 +13,7 @@ It is a small Android launcher in plain Java, with no libraries and no Gradle.
 | `launcher/src/hub/deck/Sleep.java`, `Preview.java` | The clock as the tablet's screen saver, and opened by hand |
 | `launcher/src/hub/deck/Prefs.java` | Settings page and welcome page |
 | `launcher/src/hub/deck/App.java` | Shared state, Spotify messages, cover, night dimming, colors |
+| `launcher/test/Check.java` | A small check of night hours and brightness, run by every build |
 | `themes/themes.html`, `manga.js` | The home page design of all themes |
 | `themes/idle.html` | The clock design of all themes |
 

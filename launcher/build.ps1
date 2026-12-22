@@ -14,6 +14,9 @@ function Assert-Ok($n){ if($LASTEXITCODE -ne 0){ throw "$n failed" } }
 & "$bt\aapt2.exe" compile --dir "$l\res" -o "$o\res.zip"; Assert-Ok aapt2-compile
 & "$bt\aapt2.exe" link -o "$o\base.apk" -I $jar --manifest "$l\AndroidManifest.xml" "$o\res.zip"; Assert-Ok aapt2-link
 & "$jdk\bin\javac.exe" -encoding UTF-8 -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath $jar -d "$o\classes" (Get-ChildItem "$l\src\hub\deck\*.java").FullName; Assert-Ok javac
+New-Item -ItemType Directory -Force "$o\test" | Out-Null
+& "$jdk\bin\javac.exe" -encoding UTF-8 -nowarn -cp "$o\classes;$jar" -d "$o\test" "$l\test\Check.java"; Assert-Ok javac-check
+& "$jdk\bin\java.exe" -cp "$o\classes;$o\test;$jar" hub.deck.Check; Assert-Ok check
 $cls=Get-ChildItem "$o\classes" -Recurse -Filter *.class | % { $_.FullName }
 & "$jdk\bin\java.exe" -cp "$bt\lib\d8.jar" com.android.tools.r8.D8 --release --min-api 23 --lib $jar --output $o $cls; Assert-Ok d8
 & "$jdk\bin\jar.exe" ufM "$o\base.apk" -C $o classes.dex; Assert-Ok jar

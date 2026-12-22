@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="hub.deck" android:versionCode="5" android:versionName="5.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="hub.deck" android:versionCode="6" android:versionName="5.1">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
@@ -6,11 +6,16 @@
     <activity android:name=".Deck" android:launchMode="singleTask" android:stateNotNeeded="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
-        <category android:name="android.intent.category.HOME"/>
-        <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
+    <activity-alias android:name=".Home" android:targetActivity=".Deck">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.HOME"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity-alias>
     <activity android:name=".Prefs" android:screenOrientation="sensorLandscape" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
     <activity android:name=".Preview" android:screenOrientation="sensorLandscape" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
     <service android:name=".Sleep" android:exported="true" android:label="Speaker Deck clock" android:permission="android.permission.BIND_DREAM_SERVICE">
